@@ -14,6 +14,13 @@ Commands (from package.json):
 - Lint/format check: `bun run lint`
 - Format: `bun run format`
 
+Deployment:
+
+- Hosted on Cloudflare Workers (`@sveltejs/adapter-cloudflare`, config in `wrangler.jsonc`), deployed by Workers Builds on push to `main`.
+- Build command: `bunx convex deploy --cmd 'bun run build'`. Deploy command: `npx wrangler deploy`.
+- Run the built Worker locally with `bun run build && bunx wrangler dev`.
+- Server code runs on Workers: no `fs` or Node-only APIs. Use `platform.ctx.waitUntil(...)` for work that must outlive the response.
+
 Tests:
 
 - There is no test runner configured (no `test` script). Single-test execution is not applicable.
