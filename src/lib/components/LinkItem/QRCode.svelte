@@ -1,5 +1,5 @@
 <script lang="ts">
-	import QRCodeLib from 'qrcode';
+	const loadQRCode = () => import('qrcode').then((m) => m.default);
 
 	interface Props {
 		value: string;
@@ -14,20 +14,26 @@
 
 	$effect(() => {
 		if (canvas && value) {
-			QRCodeLib.toCanvas(canvas, value, {
-				scale: scale,
-				color: {
-					dark: darkColor,
-					light: lightColor
-				},
-				margin: 2
-			}).catch(console.error);
+			const target = canvas;
+			loadQRCode()
+				.then((QRCodeLib) =>
+					QRCodeLib.toCanvas(target, value, {
+						scale: scale,
+						color: {
+							dark: darkColor,
+							light: lightColor
+						},
+						margin: 2
+					})
+				)
+				.catch(console.error);
 		}
 	});
 
 	export async function toDataURL(downloadScale?: number): Promise<string | null> {
 		if (!value) return null;
 		const effectiveScale = downloadScale ?? scale;
+		const QRCodeLib = await loadQRCode();
 		return QRCodeLib.toDataURL(value, {
 			scale: effectiveScale,
 			color: {

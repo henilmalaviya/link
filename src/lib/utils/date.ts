@@ -1,17 +1,11 @@
-import { DateTime } from 'luxon';
-
 export function formatDate(timestamp?: number | string): string {
 	const value = Number(timestamp);
 	if (!Number.isFinite(value)) return '—';
 
-	const createdAt = DateTime.fromMillis(value);
-	const now = DateTime.now();
-
-	const hours = now.diff(createdAt).as('hours');
+	const hours = (Date.now() - value) / 3_600_000;
 
 	if (hours < 1) {
-		const minutes = now.diff(createdAt).as('minutes');
-		const displayMinutes = Math.max(1, Math.floor(minutes));
+		const displayMinutes = Math.max(1, Math.floor(hours * 60));
 		return `${displayMinutes}m`;
 	}
 
@@ -19,5 +13,9 @@ export function formatDate(timestamp?: number | string): string {
 		return `${Math.floor(hours)}h`;
 	}
 
-	return createdAt.toFormat('MMM d, yyyy');
+	return new Date(value).toLocaleDateString('en-US', {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric'
+	});
 }
