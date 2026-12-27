@@ -25,7 +25,7 @@ To run the built Worker locally in `workerd`, run `bun run build` and then `bunx
 
 Cloudflare Workers Builds deploys the `link-web` Worker on every push to `main`.
 
-- Build command: `bunx convex deploy --cmd 'bun run build'`
+- Build command: `bun run build:deploy`, which runs `convex deploy --cmd 'bun run build'`
 - Deploy command: `npx wrangler deploy`
 - Build variables: the four `PUBLIC_*` variables above and `CONVEX_DEPLOY_KEY`
 

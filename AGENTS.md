@@ -17,7 +17,7 @@ Commands (from package.json):
 Deployment:
 
 - Hosted on Cloudflare Workers (`@sveltejs/adapter-cloudflare`, config in `wrangler.jsonc`), deployed by Workers Builds on push to `main`.
-- Build command: `bunx convex deploy --cmd 'bun run build'`. Deploy command: `npx wrangler deploy`.
+- Build command: `bun run build:deploy` (runs `convex deploy --cmd 'bun run build'`; Workers Builds does not handle shell quotes). Deploy command: `npx wrangler deploy`.
 - Run the built Worker locally with `bun run build && bunx wrangler dev`.
 - Server code runs on Workers: no `fs` or Node-only APIs. Use `platform.ctx.waitUntil(...)` for work that must outlive the response.
 
