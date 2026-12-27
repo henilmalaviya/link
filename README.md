@@ -1,42 +1,36 @@
-# sv
+# Link
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A link shortener at [link.henil.dev](https://link.henil.dev).
 
-## Creating a project
+## Stack
 
-If you're seeing this, you've probably already done this step. Congrats!
+- SvelteKit 2 and Svelte 5, Tailwind CSS 4, shadcn-svelte
+- [Convex](https://convex.dev) for data, auth and analytics (`src/convex`)
+- Hosted on Cloudflare Workers through `@sveltejs/adapter-cloudflare`
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+## Development
 
 ```sh
-# recreate this project
-bun x sv create --template minimal --types ts --add prettier tailwindcss="plugins:typography" --install bun .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `bun install` (or `bun install` or `yarn`), start a development server:
-
-```sh
+bun install
 bun run dev
-
-# or start the server and open the app in a new browser tab
-bun run dev -- --open
 ```
 
-## Building
+Set the public variables in `.env` first: `PUBLIC_CONVEX_URL`, `PUBLIC_APP_DOMAIN`, `PUBLIC_CONTACT_EMAIL` and `PUBLIC_COMPANY_NAME`.
 
-To create a production version of your app:
+Other scripts: `bun run build`, `bun run check`, `bun run lint` and `bun run format`.
 
-```sh
-bun run build
-```
+To run the built Worker locally in `workerd`, run `bun run build` and then `bunx wrangler dev`.
 
-You can preview the production build with `bun run preview`.
+## Deployment
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Cloudflare Workers Builds deploys the `link-web` Worker on every push to `main`.
+
+- Build command: `bun run build:deploy`, which runs `convex deploy --cmd 'bun run build'`
+- Deploy command: `npx wrangler deploy`
+- Build variables: the four `PUBLIC_*` variables above and `CONVEX_DEPLOY_KEY`
+
+`wrangler.jsonc` points at the adapter output in `.svelte-kit/cloudflare`. `convex deploy` pushes the Convex functions in the same build.
+
+## How a short link works
+
+`src/routes/[slug]/+page.server.ts` looks the slug up in Convex and returns a 302 to the target. An unknown slug returns 404 and an archived link returns 410. The click is recorded with `platform.ctx.waitUntil`, so it finishes after the redirect is sent. The client IP comes from `cf-connecting-ip`.
