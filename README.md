@@ -15,7 +15,7 @@ bun install
 bun run dev
 ```
 
-Copy the public variables into `.env` first: `PUBLIC_CONVEX_URL`, `PUBLIC_APP_DOMAIN`, `PUBLIC_CONTACT_EMAIL` and `PUBLIC_COMPANY_NAME`.
+Set the public variables in `.env` first: `PUBLIC_CONVEX_URL`, `PUBLIC_APP_DOMAIN`, `PUBLIC_CONTACT_EMAIL` and `PUBLIC_COMPANY_NAME`.
 
 Other scripts: `bun run build`, `bun run check`, `bun run lint` and `bun run format`.
 

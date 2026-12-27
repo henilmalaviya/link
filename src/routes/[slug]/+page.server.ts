@@ -21,17 +21,17 @@ export const load: ServerLoad = async ({ params, request, getClientAddress, plat
 
 	const logClick = (async () => {
 		try {
-			await client.mutation(api.redirects.create, {
-				shortId: link.shortId,
-				ip: rawIp,
-				userAgent
-			});
+			await client.mutation(
+				api.redirects.create,
+				{ shortId: link.shortId, ip: rawIp, userAgent },
+				{ skipQueue: true }
+			);
 		} catch {
 			// ignore
 		}
 	})();
 
-	// Keep the Worker alive until the click is recorded. `platform` is undefined in `bun run dev`.
+	// Keep the Worker alive until the click is recorded.
 	platform?.ctx.waitUntil(logClick);
 
 	throw redirect(302, link.url);
